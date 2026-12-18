@@ -81,6 +81,18 @@ class Consumer {
 	protected $systemLogger;
 
 	/**
+	 * Register the providers whose pages no longer advertise their endpoint
+	 * (Vimeo dropped its oEmbed <link> tag), unless providers were set already.
+	 *
+	 * @return void
+	 */
+	public function initializeObject() {
+		if ($this->providers === array()) {
+			$this->providers = array(new Provider\Vimeo());
+		}
+	}
+
+	/**
 	 * Set the available providers.
 	 *
 	 * @param array $providers
