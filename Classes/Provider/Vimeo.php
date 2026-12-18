@@ -26,13 +26,12 @@ class Vimeo extends Provider
     public function __construct()
     {
         parent::__construct(
-            'http://www.vimeo.com/api/oembed.json',
+            'https://vimeo.com/api/oembed.json',
             [
-                'http://*.vimeo.com/*',
-                'http://vimeo.com/channels/*/*',
-                'http://vimeo.com/groups/*/videos/*'
+                'https://*vimeo.com/*',
+                'http://*vimeo.com/*'
             ],
-            'http://www.vimeo.com',
+            'https://vimeo.com',
             'Vimeo'
         );
     }
